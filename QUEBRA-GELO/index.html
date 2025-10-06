@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <br>
+  <br>
+  <br>
+  <title>Quebra Gelo</title>
+  <br>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    
+      padding: 30px;
+      background-image: url(inclusiva-logo-KqQ2M-4q.png);
+      background-size: 250px;          
+  background-position:botton; 
+  background-repeat: no-repeat;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .cores {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .cor {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .cor:hover {
+      transform: scale(1.1);
+    }
+
+    #pergunta {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Quebra-Gelo 🎉</h1>
+  <br>
+  <p>Escolha uma cor e veja sua pergunta!</p>
+  <br>
+  <br>
+
+  <div class="cores">
+    <button class="cor" style="background:red" onclick="mostrarPergunta('red')"></button>
+    <button class="cor" style="background:blue" onclick="mostrarPergunta('blue')"></button>
+    <button class="cor" style="background:green" onclick="mostrarPergunta('green')"></button>
+    <button class="cor" style="background:orange" onclick="mostrarPergunta('orange')"></button>
+    <button class="cor" style="background:purple" onclick="mostrarPergunta('purple')"></button>
+  </div>
+
+  <div id="pergunta"></div>
+
+  <script>
+    const perguntas = {
+      red: [
+        "Qual foi a coisa mais engraçada que já aconteceu com você?",
+        "Se fosse um super-herói, qual seria seu poder?"
+      ],
+      blue: [
+        "Qual viagem dos sonhos você faria?",
+        "Um filme ou série que você recomenda?"
+      ],
+      green: [
+        "Se tivesse que escolher uma música para ser a trilha sonora da sua vida, qual seria?",
+        "Se fosse um animal, qual seria?"
+      ],
+      orange: [
+        "Qual comida não pode faltar na sua vida?",
+        "Se pudesse jantar com alguém famoso, quem seria?"
+      ],
+      purple: [
+        "Se pudesse viver em qualquer época da história, qual escolheria?",
+        "Qual linguagem de programação que você mais se identifica?"
+      ]
+    };
+
+    function mostrarPergunta(cor) {
+      const lista = perguntas[cor];
+      const div = document.getElementById("pergunta");
+
+      if (lista.length === 0) {
+        div.innerText = "⚠️ Todas as perguntas dessa cor já foram usadas!";
+        div.style.display = "block";
+        return;
+      }
+
+      // Sorteia uma pergunta
+      const indice = Math.floor(Math.random() * lista.length);
+      const sorteada = lista[indice];
+
+      // Remove do array para não repetir
+      lista.splice(indice, 1);
+
+      // Exibe
+      div.innerText = sorteada;
+      div.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
+
+
